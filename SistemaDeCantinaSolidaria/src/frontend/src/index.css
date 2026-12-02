@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ifrj-green: #1B6B38;
+  --color-ifrj-green-dark: #14522B;
+  --color-ifrj-green-deep: #0F3D20;
+  --color-ifrj-green-soft: #E8F5EC;
+  --color-ifrj-red: #C8102E;
+  --color-ifrj-red-dark: #9E0C24;
+  --color-ifrj-red-soft: #FDECEC;
+  --color-ifrj-bg: #F4F6F5;
+  --color-ifrj-surface: #FFFFFF;
+  --color-ifrj-ink: #1A1D1B;
+  --color-ifrj-muted: #4A5550;
+  --color-ifrj-border: #D5DDD8;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-ifrj-bg);
+    color: var(--color-ifrj-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-ifrj-green);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ifrj-card {
+    @apply bg-white rounded-2xl border border-[#D5DDD8] shadow-xs;
+  }
+
+  .ifrj-input {
+    @apply w-full rounded-xl border border-[#D5DDD8] bg-white px-3.5 py-2.5 text-sm text-[#1A1D1B]
+           placeholder:text-[#718078] transition
+           focus:border-[#1B6B38] focus:ring-2 focus:ring-[#1B6B38]/20 focus:outline-none;
+  }
+
+  .ifrj-label {
+    @apply block text-xs font-semibold tracking-wide text-[#333D38] mb-1.5;
+  }
+
+  .ifrj-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B6B38] px-4 py-2.5
+           text-sm font-semibold text-white shadow-xs transition cursor-pointer
+           hover:bg-[#14522B] disabled:opacity-55 disabled:cursor-not-allowed;
+  }
+
+  .ifrj-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#D5DDD8] bg-white px-4 py-2.5
+           text-sm font-semibold text-[#1A1D1B] transition cursor-pointer
+           hover:bg-[#F4F6F5] disabled:opacity-55 disabled:cursor-not-allowed;
+  }
+
+  .ifrj-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#F5C2C9] bg-[#FDECEC] px-3.5 py-2
+           text-xs font-semibold text-[#C8102E] transition cursor-pointer
+           hover:bg-[#FAD6DB];
+  }
+}
